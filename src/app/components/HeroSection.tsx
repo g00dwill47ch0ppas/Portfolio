@@ -1,28 +1,22 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-
-const TYPING_TEXT = "Full-Stack Developer";
+import GridScan from "./GridScan";
+import TextPressure from "./TextPressure";
 
 export function HeroSection() {
-  const [typed, setTyped] = useState("");
-  const [step, setStep] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (step < TYPING_TEXT.length) {
-        setTyped((prev) => prev + TYPING_TEXT[step]);
-        setStep((s) => s + 1);
-      } else {
-        clearInterval(interval);
-      }
-    }, 80);
-    return () => clearInterval(interval);
-  }, [step]);
-
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <GridScan
+        className="z-0"
+        linesColor="#4d4757"
+        scanColor="#7dd3fc"
+        cells={8}
+        scanDuration={2.4}
+        scanDelay={1.6}
+        clickEffect="ping"
+      />
+
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
           className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full bg-purple-600/20 blur-[120px]"
@@ -115,14 +109,27 @@ export function HeroSection() {
           Hello, I'm
         </motion.p>
 
-        <motion.h1
-          className="text-5xl md:text-7xl font-bold mb-4"
+        <motion.div
+          className="mb-4"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 0.8 }}
         >
-          Gosego Sebaetse
-        </motion.h1>
+          <TextPressure
+            text="Gosego Sebaetse"
+            alpha={false}
+            stroke={false}
+            width
+            weight
+            italic
+            radius={0.5}
+            smoothing={0.5}
+            idle="wave"
+            idleSpeed={1}
+            clickRipple
+            minFontSize={36}
+          />
+        </motion.div>
 
         <motion.div
           className="mb-8"
@@ -131,15 +138,7 @@ export function HeroSection() {
           transition={{ delay: 0.9, duration: 0.6 }}
         >
           <p className="text-xl md:text-2xl text-muted">
-            I'm a{" "}
-            <span className="text-white font-semibold">
-              {typed}
-              <motion.span
-                className="inline-block w-1 h-6 bg-purple-400 ml-1 align-middle"
-                animate={{ opacity: [1, 0, 1] }}
-                transition={{ duration: 0.6, repeat: Infinity }}
-              />
-            </span>
+            I&apos;m a <span className="text-white font-semibold">Full-Stack Developer</span>
           </p>
         </motion.div>
 

@@ -1,0 +1,64 @@
+.text-pressure {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  cursor: default;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.08;
+}
+
+.text-pressure-visual {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  white-space: pre-wrap;
+}
+
+.text-pressure-letter {
+  position: relative;
+  display: inline-block;
+  transform-origin: center bottom;
+  will-change: transform, font-variation-settings;
+  transition:
+    transform 180ms ease-out,
+    opacity 180ms ease-out,
+    font-weight 180ms ease-out,
+    font-style 180ms ease-out;
+}
+
+.text-pressure-wave .text-pressure-letter {
+  animation: text-pressure-idle var(--idle-speed) ease-in-out infinite;
+  animation-delay: calc(var(--letter-index) * -0.07s);
+}
+
+.text-pressure-ripple {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-radius: 9999px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: text-pressure-ripple 700ms ease-out forwards;
+}
+
+@keyframes text-pressure-idle {
+  0%, 100% { transform: translateY(0) scaleX(1); }
+  50% { transform: translateY(-2px) scaleX(1.025); }
+}
+
+@keyframes text-pressure-ripple {
+  from { opacity: 0.65; scale: 0.5; }
+  to { opacity: 0; scale: 14; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-pressure-letter,
+  .text-pressure-ripple {
+    animation: none !important;
+    transition: none;
+  }
+}
