@@ -330,18 +330,81 @@ svg {
 
 .projects__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: stretch;
+  gap: clamp(1rem, 2vw, 1.4rem);
+  margin-top: 1.25rem;
+}
+
+.projects__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 1rem;
-  margin-top: 2.5rem;
+  margin-top: 1.5rem;
+}
+
+.projects__status {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.projects__refresh {
+  flex: none;
+  cursor: pointer;
+}
+
+.projects__refresh:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.projects__refresh svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.projects__error {
+  margin: 1rem 0 0;
+  color: #8c2525;
+  font-size: 0.88rem;
+}
+
+.projects__empty {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--paper);
+}
+
+.projects__empty p {
+  margin: 0 0 0.5rem;
+  color: var(--ink-soft);
+}
+
+.projects__grid--loading {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
 }
 
 .project-card {
+  display: flex;
   min-width: 0;
 }
 
 .project-card__link {
   display: flex;
-  min-height: 22rem;
+  flex: 1;
   flex-direction: column;
   align-items: flex-start;
   overflow: hidden;
@@ -363,9 +426,36 @@ svg {
 }
 
 .project-art {
+  --art-bg: #dce3f8;
+  --art-grid: rgba(32, 57, 178, 0.16);
+  --art-surface: #f7f5ef;
+  --art-soft: #e7ecfa;
+  --art-ink: #394568;
+  --art-accent: #2947d3;
+
   display: block;
   width: 100%;
   aspect-ratio: 2.13;
+}
+
+.project-art[data-language="Python"] {
+  --art-accent: #356788;
+}
+
+.project-art[data-language="JavaScript"] {
+  --art-accent: #8a6413;
+}
+
+.project-art[data-language="TypeScript"] {
+  --art-accent: #2947d3;
+}
+
+.project-art[data-language="Rust"] {
+  --art-accent: #9a4f31;
+}
+
+.project-art[data-language="Go"] {
+  --art-accent: #287c8b;
 }
 
 .project-art__background {
@@ -415,40 +505,11 @@ svg {
   fill: var(--art-ink);
 }
 
-.project-art--cipher {
-  --art-bg: #1d2850;
-  --art-grid: rgba(228, 234, 255, 0.13);
-  --art-surface: #f7f5ef;
-  --art-soft: #e7ecfa;
-  --art-ink: #394568;
-  --art-accent: #2947d3;
-}
-
-.project-art--dara {
-  --art-bg: #dce3f8;
-  --art-grid: rgba(32, 57, 178, 0.25);
-  --art-surface: #f7f5ef;
-  --art-soft: #ebe8df;
-  --art-ink: #202c53;
-  --art-accent: #2947d3;
-}
-
-.project-art--scraper {
-  --art-bg: #ebe8df;
-  --art-grid: rgba(23, 26, 32, 0.12);
-  --art-surface: #fffefa;
-  --art-soft: #e7ecfa;
-  --art-ink: #555d68;
-  --art-accent: #2947d3;
-}
-
-.project-art--monitor {
-  --art-bg: #d9e0f7;
-  --art-grid: rgba(32, 57, 178, 0.18);
-  --art-surface: #f7f5ef;
-  --art-soft: #e7ecfa;
-  --art-ink: #555d68;
-  --art-accent: #2947d3;
+.project-card--skeleton {
+  min-height: 22rem;
+  border: 1px solid rgba(23, 26, 32, 0.09);
+  border-radius: 0.55rem;
+  background: var(--paper);
 }
 
 .project-card__content {
@@ -473,6 +534,7 @@ svg {
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.25;
+  overflow-wrap: anywhere;
   text-wrap: balance;
 }
 
@@ -481,6 +543,39 @@ svg {
   margin: 0.55rem 0 1rem;
   color: var(--ink-soft);
   font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.project-card__meta {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.project-card__stars {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--blue-deep);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.project-card__stars svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
 }
 
 .project-card__action {
@@ -857,13 +952,25 @@ font-size: clamp(2.75rem, 6vw, 4.75rem);
     flex: 1 1 10rem;
   }
 
-  .projects__grid,
   .skills__grid {
     grid-template-columns: 1fr;
   }
 
-  .project-card__link {
-    min-height: 12rem;
+  .projects__toolbar {
+    align-items: flex-start;
+  }
+
+  .projects__refresh {
+    min-height: 2.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  .project-card__meta {
+    align-items: flex-start;
+  }
+
+  .project-card__content {
+    min-height: 0;
   }
 
   .education__row {

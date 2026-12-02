@@ -17,7 +17,7 @@ const manrope = localFont({
 export const metadata: Metadata = {
   title: "Gosego Sebaetse — Software Developer",
   description:
-    "Portfolio of Gosego Sebaetse, showcasing software projects, experience, and ways to get in touch.",
+    "Portfolio of Gosego Sebaetse, featuring public GitHub repositories he has starred, education, and ways to get in touch.",
 };
 
 export default function RootLayout({
