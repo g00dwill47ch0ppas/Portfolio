@@ -23,6 +23,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 1.5rem;
+  scrollbar-color: var(--blue) var(--paper-deep);
+  scrollbar-width: thin;
 }
 
 body {
@@ -33,7 +35,22 @@ body {
   font-family: var(--font-manrope), "Avenir Next", sans-serif;
   font-size: 1rem;
   line-height: 1.65;
+  caret-color: var(--blue);
   -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 0.65rem;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--paper-deep);
+  border-radius: 999px;
+  background: var(--blue);
 }
 
 ::selection {
@@ -324,10 +341,10 @@ svg {
 
 .project-card__link {
   display: flex;
-  min-height: 13rem;
+  min-height: 22rem;
   flex-direction: column;
   align-items: flex-start;
-  padding: clamp(1.2rem, 2.5vw, 1.75rem);
+  overflow: hidden;
   border: 1px solid rgba(23, 26, 32, 0.09);
   border-radius: 0.55rem;
   background: var(--paper);
@@ -339,6 +356,110 @@ svg {
     transform 180ms var(--ease-out);
 }
 
+.project-card__art {
+  width: 100%;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.project-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.13;
+}
+
+.project-art__background {
+  fill: var(--art-bg);
+}
+
+.project-art__grid {
+  fill: none;
+  stroke: var(--art-grid);
+  stroke-width: 1.25;
+}
+
+.project-art__surface {
+  fill: var(--art-surface);
+}
+
+.project-art__soft {
+  fill: var(--art-soft);
+}
+
+.project-art__line {
+  fill: none;
+  stroke: var(--art-ink);
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.project-art__accent-line {
+  fill: none;
+  stroke: var(--art-accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+}
+
+.project-art__accent-fill {
+  fill: var(--art-accent);
+}
+
+.project-art__accent-outline {
+  fill: none;
+  stroke: var(--art-accent);
+  stroke-width: 2;
+}
+
+.project-art__ink-fill {
+  fill: var(--art-ink);
+}
+
+.project-art--cipher {
+  --art-bg: #1d2850;
+  --art-grid: rgba(228, 234, 255, 0.13);
+  --art-surface: #f7f5ef;
+  --art-soft: #e7ecfa;
+  --art-ink: #394568;
+  --art-accent: #2947d3;
+}
+
+.project-art--dara {
+  --art-bg: #dce3f8;
+  --art-grid: rgba(32, 57, 178, 0.25);
+  --art-surface: #f7f5ef;
+  --art-soft: #ebe8df;
+  --art-ink: #202c53;
+  --art-accent: #2947d3;
+}
+
+.project-art--scraper {
+  --art-bg: #ebe8df;
+  --art-grid: rgba(23, 26, 32, 0.12);
+  --art-surface: #fffefa;
+  --art-soft: #e7ecfa;
+  --art-ink: #555d68;
+  --art-accent: #2947d3;
+}
+
+.project-art--monitor {
+  --art-bg: #d9e0f7;
+  --art-grid: rgba(32, 57, 178, 0.18);
+  --art-surface: #f7f5ef;
+  --art-soft: #e7ecfa;
+  --art-ink: #555d68;
+  --art-accent: #2947d3;
+}
+
+.project-card__content {
+  display: flex;
+  min-height: 13rem;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.2rem, 2.5vw, 1.75rem);
+}
+
 .project-card__category {
   color: var(--blue-deep);
   font-size: 0.72rem;
@@ -346,15 +467,16 @@ svg {
   letter-spacing: 0.025em;
 }
 
-.project-card h3 {
+.project-card__title {
   margin: 0.85rem 0 0;
   font-size: clamp(1.1rem, 2vw, 1.45rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.25;
+  text-wrap: balance;
 }
 
-.project-card p {
+.project-card__description {
   max-width: 42ch;
   margin: 0.55rem 0 1rem;
   color: var(--ink-soft);

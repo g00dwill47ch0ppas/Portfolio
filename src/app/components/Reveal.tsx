@@ -7,7 +7,7 @@ type RevealProps = {
   children: ReactNode;
   className?: string;
   delay?: number;
-  variant?: "rise" | "fade";
+  variant?: "rise" | "fade" | "wipe";
 };
 
 const easeOut = [0.23, 1, 0.32, 1] as const;
@@ -52,6 +52,20 @@ export function Reveal({
   }, [reduceMotion]);
 
   const hidden = armed && !visible && !reduceMotion;
+  const content =
+    variant === "wipe" ? (
+      <motion.div
+        initial={false}
+        animate={{
+          clipPath: hidden ? "inset(0 100% 0 0)" : "inset(0 0 0 0)",
+        }}
+        transition={{ duration: 0.65, delay, ease: easeOut }}
+      >
+        {children}
+      </motion.div>
+    ) : (
+      children
+    );
 
   return (
     <motion.div
@@ -59,12 +73,12 @@ export function Reveal({
       className={className}
       initial={false}
       animate={{
-        opacity: hidden ? 0 : 1,
+        opacity: hidden && variant !== "wipe" ? 0 : 1,
         transform: hidden && variant === "rise" ? "translateY(16px)" : "translateY(0px)",
       }}
-      transition={{ duration: 0.55, delay, ease: easeOut }}
+      transition={{ duration: variant === "wipe" ? 0.65 : 0.55, delay, ease: easeOut }}
     >
-      {children}
+      {content}
     </motion.div>
   );
 }
