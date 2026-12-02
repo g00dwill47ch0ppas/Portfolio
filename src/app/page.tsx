@@ -1,30 +1,27 @@
-import { Navbar } from "./components/Navbar";
-import { HeroSection } from "./components/HeroSection";
 import { AboutSection } from "./components/AboutSection";
-import { EducationSection } from "./components/EducationSection";
-import { SkillsSection } from "./components/SkillsSection";
-import { ProjectsSection } from "./components/ProjectsSection";
 import { ContactSection } from "./components/ContactSection";
+import { EducationSection } from "./components/EducationSection";
+import { HeroSection } from "./components/HeroSection";
+import { Navbar } from "./components/Navbar";
+import { ProjectsSection } from "./components/ProjectsSection";
+import { SkillsSection } from "./components/SkillsSection";
 
 export default function Home() {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="main-content">
         <HeroSection />
+        <ProjectsSection />
         <AboutSection />
         <EducationSection />
         <SkillsSection />
-        <ProjectsSection />
         <ContactSection />
       </main>
-
-      <footer className="py-10 px-6 border-t border-white/5">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted">
-          <p>© {new Date().getFullYear()} Gosego Sebaetse. All rights reserved.</p>
-          <p className="text-center md:text-right">
-            Built with Next.js, Tailwind CSS, and Framer Motion
-          </p>
+      <footer className="site-footer">
+        <div className="page-width site-footer__inner">
+          <p>© {new Date().getFullYear()} Gosego Sebaetse</p>
+          <a href="#top">Back to top</a>
         </div>
       </footer>
     </>
