@@ -39,7 +39,7 @@ export function Navbar() {
               {link.label}
             </a>
           ))}
-          <a className="button button--small button--blue" href="GosegoSebaetseCV_latest.pdf" download>
+          <a className="button button--small button--primary" href="GosegoSebaetseCV_latest.pdf" download>
             Download CV
           </a>
         </nav>
@@ -82,7 +82,7 @@ export function Navbar() {
                 </a>
               ))}
               <a
-                className="button button--blue mobile-nav__cv"
+                className="button button--primary mobile-nav__cv"
                 href="GosegoSebaetseCV_latest.pdf"
                 download
               >

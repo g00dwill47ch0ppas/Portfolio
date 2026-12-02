@@ -23,7 +23,7 @@ export function HeroSection() {
             software.
           </p>
           <div className="hero__actions">
-            <a className="button button--blue" href="#projects">
+            <a className="button button--primary" href="#projects">
               Explore pinned projects
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
                 <path d="M4 10h11m-4-4 4 4-4 4" />
@@ -44,8 +44,8 @@ export function HeroSection() {
           <img
             src="portrait.jpeg"
             alt="Portrait of Gosego Sebaetse"
-            width={675}
-            height={900}
+            width={768}
+            height={768}
             fetchPriority="high"
           />
           <figcaption>Mahikeng, South Africa</figcaption>
