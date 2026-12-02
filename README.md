@@ -17,8 +17,10 @@ npm run dev
 npm run build
 ```
 
-The GitHub Actions workflow publishes the generated `out/` directory to GitHub Pages whenever changes are pushed to `main`.
+The GitHub Actions workflow publishes the generated `out/` directory to GitHub Pages on pushes to `main`, once a day, or when manually run from the Actions tab.
 
-## Starred repositories
+## Pinned projects
 
-The Projects section loads public repositories starred by `g00dwill47ch0ppas` from GitHub when a visitor opens the page. New stars and unstars appear on the next visit, or after using the section's Refresh button. Private repositories are not exposed. The list uses GitHub's unauthenticated public API, which has a per-IP rate limit; the page provides an error and retry state if that limit is reached.
+The Projects section shows public repositories owned by `g00dwill47ch0ppas` and pinned on the GitHub profile. The GitHub Pages workflow reads the profile pins with its short-lived `GITHUB_TOKEN`, writes a public JSON snapshot for the static site, and deploys it. The token is used only during the build and is never sent to visitors.
+
+GitHub Pages is static, so pin and unpin changes appear after the next portfolio deployment. The workflow syncs pins once a day, whenever `main` is updated, and when manually run from the Actions tab. Only public repositories owned by the profile are included.

@@ -24,7 +24,7 @@ export function HeroSection() {
           </p>
           <div className="hero__actions">
             <a className="button button--blue" href="#projects">
-              Browse starred repos
+              Explore pinned projects
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
                 <path d="M4 10h11m-4-4 4 4-4 4" />
               </svg>

@@ -25,9 +25,8 @@ Visitors arrive to assess software projects and professional fit, then may follo
 ## Capabilities and Constraints
 
 - The site is a static-export Next.js application deployed through GitHub Pages.
-- It includes public GitHub repositories starred by Gosego, a downloadable CV, contact methods, and GitHub and LinkedIn links.
-- The Projects section fetches public starred repositories directly from GitHub on page load and supports manual refresh; private repositories cannot be shown.
-- GitHub's unauthenticated API rate limit is per IP, so the Projects section must provide a visible error and retry path.
+- It includes public GitHub repositories pinned by Gosego, a downloadable CV, contact methods, and GitHub and LinkedIn links.
+- The Projects section displays a static snapshot of public repositories owned and pinned on Gosego's GitHub profile. GitHub Actions refreshes the snapshot during deployment and on a daily schedule; private repositories are excluded.
 - Gosego has completed his Honours year; do not describe him as currently pursuing the degree or imply the degree has been formally awarded.
 - Preserve factual content and existing links unless the user confirms a change.
 
@@ -38,7 +37,7 @@ Visitors arrive to assess software projects and professional fit, then may follo
 
 ## Evidence on Hand
 
-- GitHub profile links are in `src/app/components/ProjectsSection.tsx` and `src/app/components/ContactSection.tsx`; the starred repositories are fetched from GitHub at runtime.
+- GitHub profile links are in `src/app/components/ProjectsSection.tsx` and `src/app/components/ContactSection.tsx`; pinned repository data is fetched during the GitHub Pages workflow and served as static JSON.
 - The current CV is `public/GosegoSebaetseCV_latest.pdf`.
 - The portrait asset is `public/portrait.jpeg`.
 - The Figma file supplied by the user is titled “Gosego Sebaetse Portfolio”.

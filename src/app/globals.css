@@ -351,24 +351,14 @@ svg {
   font-weight: 700;
 }
 
-.projects__refresh {
+.projects__retry {
   flex: none;
   cursor: pointer;
 }
 
-.projects__refresh:disabled {
+.projects__retry:disabled {
   cursor: wait;
   opacity: 0.65;
-}
-
-.projects__refresh svg {
-  width: 1rem;
-  height: 1rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.7;
 }
 
 .projects__error {
@@ -960,7 +950,7 @@ font-size: clamp(2.75rem, 6vw, 4.75rem);
     align-items: flex-start;
   }
 
-  .projects__refresh {
+  .projects__retry {
     min-height: 2.5rem;
     padding-inline: 0.75rem;
   }

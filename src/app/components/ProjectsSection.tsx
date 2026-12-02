@@ -4,20 +4,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Reveal } from "./Reveal";
 
 type GitHubRepository = {
-  id: number;
+  id: string;
   name: string;
   full_name: string;
   html_url: string;
   description: string | null;
   language: string | null;
   stargazers_count: number;
-  topics: string[];
   fork: boolean;
   archived: boolean;
 };
-
-const starredReposUrl =
-  "https://api.github.com/users/g00dwill47ch0ppas/starred?per_page=100&sort=created&direction=desc";
 
 function isGitHubRepository(value: unknown): value is GitHubRepository {
   if (typeof value !== "object" || value === null) return false;
@@ -25,7 +21,7 @@ function isGitHubRepository(value: unknown): value is GitHubRepository {
   const repository = value as Record<string, unknown>;
 
   return (
-    typeof repository.id === "number" &&
+    typeof repository.id === "string" &&
     typeof repository.name === "string" &&
     typeof repository.full_name === "string" &&
     typeof repository.html_url === "string" &&
@@ -33,20 +29,9 @@ function isGitHubRepository(value: unknown): value is GitHubRepository {
     (typeof repository.description === "string" || repository.description === null) &&
     (typeof repository.language === "string" || repository.language === null) &&
     typeof repository.stargazers_count === "number" &&
-    Array.isArray(repository.topics) &&
-    repository.topics.every((topic) => typeof topic === "string") &&
     typeof repository.fork === "boolean" &&
     typeof repository.archived === "boolean"
   );
-}
-
-function getNextPage(linkHeader: string | null) {
-  const nextLink = linkHeader
-    ?.split(",")
-    .find((link) => /rel="next"/.test(link));
-  const url = nextLink?.match(/<([^>]+)>/)?.[1];
-
-  return url?.startsWith("https://api.github.com/") ? url : null;
 }
 
 function formatStarCount(count: number) {
@@ -58,50 +43,24 @@ function formatStarCount(count: number) {
   return `${formattedCount} ${count === 1 ? "star" : "stars"}`;
 }
 
-async function fetchStarredRepositories(signal: AbortSignal) {
-  const repositories: GitHubRepository[] = [];
-  const visitedPages = new Set<string>();
-  let url: string | null = starredReposUrl;
+async function fetchPinnedRepositories(signal: AbortSignal) {
+  const response = await fetch(
+    new URL("pinned-repositories.json", window.location.href),
+    { cache: "no-store", signal },
+  );
 
-  while (url) {
-    if (visitedPages.has(url)) {
-      throw new Error("GitHub returned a repeated page link. Please try again.");
-    }
-    visitedPages.add(url);
-
-    const response = await fetch(url, {
-      headers: {
-        Accept: "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-      },
-      cache: "no-store",
-      signal,
-    });
-
-    if (!response.ok) {
-      if (
-        response.status === 429 ||
-        (response.status === 403 &&
-          response.headers.get("x-ratelimit-remaining") === "0")
-      ) {
-        throw new Error(
-          "GitHub’s public API limit has been reached. Please try again later.",
-        );
-      }
-
-      throw new Error(`GitHub returned an error (${response.status}). Please try again.`);
-    }
-
-    const payload: unknown = await response.json();
-    if (!Array.isArray(payload) || !payload.every(isGitHubRepository)) {
-      throw new Error("GitHub returned an unexpected repository list. Please try again.");
-    }
-
-    repositories.push(...payload);
-    url = getNextPage(response.headers.get("link"));
+  if (!response.ok) {
+    throw new Error(
+      `The pinned project list could not be loaded (${response.status}). Please try again.`,
+    );
   }
 
-  return repositories;
+  const payload: unknown = await response.json();
+  if (!Array.isArray(payload) || !payload.every(isGitHubRepository)) {
+    throw new Error("The pinned project list is invalid. Please try again.");
+  }
+
+  return payload;
 }
 
 function ProjectArtwork({ language }: { language: string | null }) {
@@ -160,7 +119,7 @@ export function ProjectsSection() {
   const [error, setError] = useState<string | null>(null);
   const request = useRef<AbortController | null>(null);
 
-  const refreshRepositories = useCallback(async () => {
+  const loadPinnedRepositories = useCallback(async () => {
     request.current?.abort();
 
     const controller = new AbortController();
@@ -169,7 +128,7 @@ export function ProjectsSection() {
     setError(null);
 
     try {
-      const nextRepositories = await fetchStarredRepositories(controller.signal);
+      const nextRepositories = await fetchPinnedRepositories(controller.signal);
       if (!controller.signal.aborted) {
         setRepositories(nextRepositories);
       }
@@ -178,7 +137,7 @@ export function ProjectsSection() {
         setError(
           reason instanceof Error
             ? reason.message
-            : "Could not load GitHub stars. Please try again.",
+            : "Could not load pinned projects. Please try again.",
         );
       }
     } finally {
@@ -190,9 +149,9 @@ export function ProjectsSection() {
   }, []);
 
   useEffect(() => {
-    void refreshRepositories();
+    void loadPinnedRepositories();
     return () => request.current?.abort();
-  }, [refreshRepositories]);
+  }, [loadPinnedRepositories]);
 
   return (
     <section
@@ -203,35 +162,34 @@ export function ProjectsSection() {
       <div className="page-width">
         <Reveal className="section-heading">
           <h2 className="section-title" id="projects-title">
-            Repositories I’ve starred.
+            Projects I’ve pinned.
           </h2>
           <p className="section-intro">
-            Public projects from my GitHub stars, refreshed whenever this page
-            loads.
+            Public repositories pinned on my GitHub profile. New pins sync
+            during the daily portfolio build.
           </p>
         </Reveal>
 
         <div className="projects__toolbar">
           <p className="projects__status" aria-live="polite">
             {loading
-              ? "Loading public stars…"
+              ? "Loading pinned projects…"
               : error && repositories.length === 0
                 ? "Projects are temporarily unavailable."
-                : `${repositories.length} public ${
-                    repositories.length === 1 ? "repository" : "repositories"
+                : `${repositories.length} public pinned ${
+                    repositories.length === 1 ? "project" : "projects"
                   }`}
           </p>
-          <button
-            className="button button--small button--outline projects__refresh"
-            type="button"
-            onClick={() => void refreshRepositories()}
-            disabled={loading}
-          >
-            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
-              <path d="M16.5 8A6.7 6.7 0 0 0 4.4 5.5L3 7m0 0V3.5M3 7h3.5M3.5 12A6.7 6.7 0 0 0 15.6 14.5L17 13m0 0v3.5M17 13h-3.5" />
-            </svg>
-            {loading ? "Loading" : "Refresh"}
-          </button>
+          {error && (
+            <button
+              className="button button--small button--outline projects__retry"
+              type="button"
+              onClick={() => void loadPinnedRepositories()}
+              disabled={loading}
+            >
+              {loading ? "Loading" : "Retry"}
+            </button>
+          )}
         </div>
 
         {error && (
@@ -245,7 +203,7 @@ export function ProjectsSection() {
         {loading && repositories.length === 0 ? (
           <div
             className="projects__grid projects__grid--loading"
-            aria-label="Loading starred repositories"
+            aria-label="Loading pinned projects"
           >
             {[0, 1].map((item) => (
               <div className="project-card project-card--skeleton" key={item} />
@@ -301,14 +259,17 @@ export function ProjectsSection() {
           </div>
         ) : error ? null : (
           <div className="projects__empty">
-            <p>No public stars yet. Star a public repository and refresh this list.</p>
+            <p>
+              No public projects are pinned yet. Pin a repository on GitHub and
+              it will appear here after the next portfolio sync.
+            </p>
             <a
               className="text-link"
-              href="https://github.com/stars/g00dwill47ch0ppas"
+              href="https://github.com/g00dwill47ch0ppas"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open GitHub stars
+              Open my GitHub profile
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
                 <path d="M5 15 15 5M6 5h9v9" />
               </svg>
@@ -320,11 +281,11 @@ export function ProjectsSection() {
           <Reveal className="projects__more" variant="fade">
             <a
               className="text-link"
-              href="https://github.com/stars/g00dwill47ch0ppas"
+              href="https://github.com/g00dwill47ch0ppas"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Explore all public stars on GitHub
+              View pinned projects on GitHub
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
                 <path d="M4 10h11m-4-4 4 4-4 4" />
               </svg>
