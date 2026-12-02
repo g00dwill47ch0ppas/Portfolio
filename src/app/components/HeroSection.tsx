@@ -37,10 +37,11 @@ export function HeroSection() {
 
         <motion.figure
           className="hero__portrait"
-          initial={reduceMotion ? false : { opacity: 0, scale: 0.97 }}
-          animate={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
+          initial={reduceMotion ? false : { opacity: 0 }}
+          animate={reduceMotion ? undefined : { opacity: 1 }}
           transition={{ duration: 0.65, delay: 0.12, ease: [0.23, 1, 0.32, 1] }}
         >
+          <figcaption>Mahikeng, South Africa</figcaption>
           <img
             src="portrait.jpeg"
             alt="Portrait of Gosego Sebaetse"
@@ -48,7 +49,6 @@ export function HeroSection() {
             height={768}
             fetchPriority="high"
           />
-          <figcaption>Mahikeng, South Africa</figcaption>
         </motion.figure>
       </div>
     </section>
