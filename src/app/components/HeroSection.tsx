@@ -1,10 +1,14 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useCallback, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { Reveal } from "./Reveal";
+import Lanyard from "./Lanyard";
 
 export function HeroSection() {
   const reduceMotion = useReducedMotion();
+  const [lanyardReady, setLanyardReady] = useState(false);
+  const handleLanyardReady = useCallback(() => setLanyardReady(true), []);
 
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -35,21 +39,36 @@ export function HeroSection() {
           </div>
         </Reveal>
 
-        <motion.figure
-          className="hero__portrait"
-          initial={reduceMotion ? false : { opacity: 0 }}
-          animate={reduceMotion ? undefined : { opacity: 1 }}
-          transition={{ duration: 0.65, delay: 0.12, ease: [0.23, 1, 0.32, 1] }}
-        >
-          <figcaption>Mahikeng, South Africa</figcaption>
+        <figure className="hero__portrait">
           <img
-            src="portrait.jpeg"
+            className={`hero__portrait-fallback${lanyardReady ? " is-hidden" : ""}`}
+            src="/Portfolio/portrait.jpeg"
             alt="Portrait of Gosego Sebaetse"
             width={768}
             height={768}
             fetchPriority="high"
           />
-        </motion.figure>
+          <Lanyard
+            className="hero__lanyard"
+            frontImage="/Portfolio/portrait.jpeg"
+            imageFit="contain"
+            cardColor="#1d3a59"
+            orientation="portrait"
+            finish="glossy"
+            strapColor="#f8d9e5"
+            anchor="right"
+            size={0.78}
+            strapLength={0.45}
+            gravity={0.85}
+            damping={0.62}
+            elasticity={0.4}
+            breeze={0}
+            interactive={!reduceMotion}
+            intro={!reduceMotion}
+            onReady={handleLanyardReady}
+          />
+          <figcaption>Mahikeng, South Africa</figcaption>
+        </figure>
       </div>
     </section>
   );
